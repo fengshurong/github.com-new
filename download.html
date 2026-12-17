@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文件下载</title>
+<style>
+body{font-family:sans-serif;margin:16px;line-height:1.6}
+#bar{height:18px;background:#eee;border-radius:9px;overflow:hidden}
+#fill{height:100%;width:0;background:#2b7de9;transition:width .2s}
+button{font-size:18px;padding:10px 22px}
+.ok{color:#0a7d28}.bad{color:#c00}
+</style>
+</head>
+<body>
+<h2 id="title">文件下载</h2>
+<p id="info">正在读取文件信息…</p>
+<div id="bar"><div id="fill"></div></div>
+<p id="status"></p>
+<button id="btn" disabled>开始下载</button>
+<script>
+const f = new URLSearchParams(location.search).get('f');
+const info = document.getElementById('info'), status = document.getElementById('status');
+const fill = document.getElementById('fill'), btn = document.getElementById('btn');
+let meta = null;
+async function loadMeta(){
+  if(!f){ info.textContent = '缺少文件名参数'; return; }
+  document.getElementById('title').textContent = f;
+  try{
+    const r = await fetch('files/' + encodeURIComponent(f) + '.json');
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    meta = await r.json();
+    info.textContent = '大小 ' + (meta.size/1048576).toFixed(2) + ' MB，共 ' + meta.chunks + ' 块。SHA-256：' + meta.sha256;
+    btn.disabled = false;
+  }catch(e){ info.textContent = '读取文件信息失败：' + e.message; }
+}
+function b64ToBytes(s){
+  const bin = atob(s), out = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function sha256Hex(buf){
+  const d = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+btn.onclick = async () => {
+  btn.disabled = true;
+  const parts = [];
+  try{
+    for(let i=1;i<=meta.chunks;i++){
+      const name = 'files/' + encodeURIComponent(meta.name) + '.b64.' + String(i).padStart(3,'0');
+      status.textContent = '正在下载第 ' + i + ' / ' + meta.chunks + ' 块…';
+      const r = await fetch(name);
+      if(!r.ok) throw new Error('第 ' + i + ' 块 HTTP ' + r.status);
+      parts.push(b64ToBytes((await r.text()).trim()));
+      fill.style.width = Math.round(i/meta.chunks*100) + '%';
+    }
+    const blob = new Blob(parts, {type:'application/octet-stream'});
+    status.textContent = '正在校验 SHA-256…';
+    const hex = await sha256Hex(await blob.arrayBuffer());
+    if(hex === meta.sha256){
+      status.innerHTML = '<span class="ok">校验通过，正在保存文件…</span>';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = meta.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      status.innerHTML = '<span class="ok">校验通过，下载已开始。如未自动保存，请长按页面重试。</span>';
+    }else{
+      status.innerHTML = '<span class="bad">校验失败（' + hex + '），请重试下载。</span>';
+    }
+  }catch(e){ status.innerHTML = '<span class="bad">下载失败：' + e.message + '，请重试。</span>'; }
+  btn.disabled = false;
+};
+loadMeta();
+</script>
+</body>
+</html>

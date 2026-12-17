@@ -1,0 +1,100 @@
+{
+ "EchOS.apk": {
+  "name": "EchOS.apk",
+  "size": 11707091,
+  "sha256": "a32d13c0464fe99868c2e21835c8d96e7e56d6ba957c8b4d662a8ed8c0dd8783",
+  "chunks": 4,
+  "chunk_size": 4194304
+ },
+ "Cealer.apk": {
+  "name": "Cealer.apk",
+  "size": 2749114,
+  "sha256": "125b8acb92bb64c6a9962a0c9d75507b58d13c5cd63ac38fcc10bc6bfdfdc986",
+  "chunks": 1,
+  "chunk_size": 4194304
+ },
+ "SniBrowser.apk": {
+  "name": "SniBrowser.apk",
+  "size": 29099,
+  "sha256": "207d934505eccd8fd0c71fe83afa94a7c4c0fa07bd217843721bee24b0244d27",
+  "chunks": 1,
+  "chunk_size": 4194304
+ },
+ "LiveCaption.apk": {
+  "name": "LiveCaption.apk",
+  "size": 37352,
+  "sha256": "a98c55dbcdf397329a6f4b634cee978dc09c6e3f7f9f4c01070fc8c490a14a9d",
+  "chunks": 1,
+  "chunk_size": 4194304
+ },
+ "CaptionNotes.apk": {
+  "name": "CaptionNotes.apk",
+  "size": 37352,
+  "sha256": "4e115f1086552bf8689d693c89c0d111a6d6f5a80e926d4ab8578579bc7667b7",
+  "chunks": 1,
+  "chunk_size": 4194304
+ },
+ "GateApp.apk": {
+  "name": "GateApp.apk",
+  "size": 21955279,
+  "sha256": "4bdcc8f514ea2f6ceff68620082ca5e541c13dfd30f95484a18a4bdfe23b16a7",
+  "chunks": 7,
+  "chunk_size": 4194304
+ },
+ "SettingsEntry.apk": {
+  "name": "SettingsEntry.apk",
+  "size": 20907,
+  "sha256": "714f9af63ae4459619be3a8900f998dc2772cc0f6c6163045e936c00ec2bf787",
+  "chunks": 1,
+  "chunk_size": 4194304
+ },
+ "EchOS-Win-v5.zip": {
+  "name": "EchOS-Win-v5.zip",
+  "size": 22060298,
+  "sha256": "3a844c0e3e2a329fb6e04538d494029a17f26d59bc672fbdb24842806f070c9f",
+  "chunks": 8,
+  "chunk_size": 4194304
+ },
+ "VesonPure.apk": {
+  "name": "VesonPure.apk",
+  "size": 11371112,
+  "sha256": "b0a00c8f62b6d009ef64999c99cbf1daa530bfade7a1841aba10f97954c3d75e",
+  "chunks": 4,
+  "chunk_size": 4194304
+ },
+ "Mingyao.apk": {
+  "name": "Mingyao.apk",
+  "size": 402275,
+  "sha256": "8e9199c13fb4e123befc77e58193761c9f23fb0c52639354b7c88c0cf62014f9",
+  "chunks": 1,
+  "chunk_size": 4194304
+ },
+ "BencaoZhiku.apk": {
+  "name": "BencaoZhiku.apk",
+  "size": 246445,
+  "sha256": "7613b583ead963cc1653649466e6b008fa26e3c6fbdcd884ca0773b13379bf4c",
+  "chunks": 1,
+  "chunk_size": 4194304
+ },
+ "Radio.apk": {
+  "name": "Radio.apk",
+  "size": 102827,
+  "sha256": "b0a36c44280f884863b4cddaaa05f9f2731ed3aa6a691a055a600f438ff841cc",
+  "chunks": 1,
+  "chunk_size": 4194304
+ },
+ "DictSell.apk": {
+  "name": "DictSell.apk",
+  "size": 219084773,
+  "sha256": "eeae719440fa7405d3a34749ce4d43562915453c0537518168c2b355e171b3e3",
+  "chunks": 70,
+  "chunk_size": 4194304
+ },
+ "YiAnSell.apk": {
+  "name": "YiAnSell.apk",
+  "size": 1761880,
+  "sha256": "c69e67bda58461994dd83768706bfd343ddf42702f23f599e9982b9637c33539",
+  "chunks": 1,
+  "chunk_size": 4194304
+ }
+}
