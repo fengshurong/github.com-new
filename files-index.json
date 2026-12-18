@@ -96,5 +96,19 @@
   "sha256": "c69e67bda58461994dd83768706bfd343ddf42702f23f599e9982b9637c33539",
   "chunks": 1,
   "chunk_size": 4194304
+ },
+ "Ziwei.apk": {
+  "name": "Ziwei.apk",
+  "size": 129610331,
+  "sha256": "dfb18ba9e6b582dbfa6c8c4cdeb30ce7b1ac8a2aa7dfee4f7b18e95f85388b55",
+  "chunks": 42,
+  "chunk_size": 4194304
+ },
+ "EchOS-Win-v5.1.zip": {
+  "name": "EchOS-Win-v5.1.zip",
+  "size": 25794718,
+  "sha256": "e92abf5256f7a793758b98f69ae613b0a1f6fb41c59de496be7f1a8bb6ed3fdd",
+  "chunks": 9,
+  "chunk_size": 4194304
  }
 }
