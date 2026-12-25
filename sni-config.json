@@ -777,6 +777,58 @@
    ]
   },
   {
+   "p": "*githubassets.com",
+   "sni": "cyfm156",
+   "ips": [
+    "185.199.108.215",
+    "185.199.109.215"
+   ]
+  },
+  {
+   "p": "*github.io",
+   "sni": "cyfm157",
+   "ips": [
+    "185.199.108.153",
+    "185.199.109.153"
+   ]
+  },
+  {
+   "p": "github.dev",
+   "sni": "cyfm158",
+   "ips": [
+    "52.224.38.193"
+   ]
+  },
+  {
+   "p": "*github.blog",
+   "sni": "cyfm159",
+   "ips": [
+    "185.199.108.105",
+    "185.199.109.105"
+   ]
+  },
+  {
+   "p": "*githubstatus.com",
+   "sni": "cyfm160",
+   "ips": [
+    "13.227.47.4"
+   ]
+  },
+  {
+   "p": "ghcr.io",
+   "sni": "cyfm161",
+   "ips": [
+    "140.82.112.34"
+   ]
+  },
+  {
+   "p": "*githubcopilot.com",
+   "sni": "cyfm162",
+   "ips": [
+    "140.82.114.21"
+   ]
+  },
+  {
    "p": "status.huggingface.co",
    "sni": "status.singpass.gov.sg",
    "ips": [
@@ -1741,5 +1793,5 @@
   }
  ],
  "updated": "2026-12-25",
- "version": 6
+ "version": 7
 }
